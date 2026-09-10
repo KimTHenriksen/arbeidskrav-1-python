@@ -41,3 +41,11 @@ number_without_spaces = len(text_without_spaces)
 
 print("Number of characters:", number_of_characters)
 print("Characters without spaces:", number_without_spaces)
+
+print(f"This is the text with lower case: {text.lower()}")
+
+print(f"This is the text backwards: {text[::-1]}")
+
+if "python" in text.lower():
+    print("The text contains the word 'python'")
+else: print("The text doesn't contains the world 'python'")

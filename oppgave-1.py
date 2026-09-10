@@ -1,3 +1,4 @@
+"""
 # Task 1.1 - Calculate time spent
 
 study_sessions = input("Number of study sessions: ")
@@ -24,3 +25,19 @@ hours = total_time // 60
 minutes = total_time % 60
 
 print(f"Total time {hours} hours and {minutes} minutes.")
+"""
+
+# Task 1.2 - Analyze text
+
+text = input("Write a text: ")
+
+while text.strip() == "":
+    print("The text can't be empty.")
+    text = input("Write a text: ")
+
+number_of_characters = len(text)
+text_without_spaces = text.replace(" ", "")
+number_without_spaces = len(text_without_spaces)
+
+print("Number of characters:", number_of_characters)
+print("Characters without spaces:", number_without_spaces)

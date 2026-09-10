@@ -25,7 +25,7 @@ hours = total_time // 60
 minutes = total_time % 60
 
 print(f"Total time {hours} hours and {minutes} minutes.")
-"""
+
 
 # Task 1.2 - Analyze text
 
@@ -49,3 +49,40 @@ print(f"This is the text backwards: {text[::-1]}")
 if "python" in text.lower():
     print("The text contains the word 'python'")
 else: print("The text doesn't contains the world 'python'")
+"""
+
+
+# Task 1.3 - Analyze a number interval
+
+# les inn start og slutt
+# sjekk at begge er heltall
+# start må ikke være større enn slutt
+# gå igjennom tallene i intervallet
+# vise partall
+# vise tall som kan deles på 3
+# finne summen av tallene i intervallet
+
+start = input("Write a start number: ")
+end = input("Write an end number: ")
+
+while True:
+    try:
+        start = int(start)
+        end = int(end)
+
+        if start > end:
+            print("Start number can't be bigger then end number'.")
+            start = input("Write a start number: ")
+            end = input("Write an end number: ")
+        else:
+            break
+
+    except ValueError:
+        print("Write whole number, not text or decimals.")
+        start = input("Write a start number: ")
+        end = input("Write an end number: ")
+
+
+
+
+

@@ -1,17 +1,21 @@
 # Task 1.1 - Calculate time spent
 
-study_sessions = int(input("Number of study sessions: "))
+study_sessions = input("Number of study sessions: ")
 
-while study_sessions <= 0:
+while not study_sessions.isdigit() or int(study_sessions) <= 0:
     print("Please write a positive number.")
-    study_sessions = int(input("Number of study sessions: "))
+    study_sessions = (input("Number of study sessions: "))
+
+study_sessions = int(study_sessions)
 
 
-minutes_per_session = int(input("Minutes per session: "))
+minutes_per_session = (input("Minutes per session: "))
 
-while minutes_per_session <= 0:
+while not minutes_per_session.isdigit() or int(minutes_per_session) <= 0:
     print("Please write a positive number.")
-    minutes_per_session = int(input("Minutes per session: "))
+    minutes_per_session = (input("Minutes per session: "))
+
+minutes_per_session = int(minutes_per_session)
 
 
 total_time = study_sessions * minutes_per_session

@@ -83,6 +83,19 @@ while True:
         end = input("Write an end number: ")
 
 
+sum_numbers = 0
+
+for number in range(start, end + 1):
+    if number % 2 == 0:
+        print(f"Even number: {number}")
+    if number % 3 == 0:
+        print(f"Number divisible by 3: {number}")
+
+    sum_numbers += number
+
+print(f"The sum of all number: {sum_numbers}")
+
+
 
 
 

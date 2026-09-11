@@ -53,7 +53,6 @@ def analyze_text():
     else: print("The text doesn't contains the world 'python'")
 
 
-
 # Task 1.3 - Analyze a number interval
 
 def analyze_number_interval():
@@ -91,7 +90,7 @@ def analyze_number_interval():
     print(f"The sum of all number: {sum_numbers}")
 
 
-# Menu
+#  Task 1 - Create a menu
 
 while True:
     print("1. Calculate time spent")
@@ -99,6 +98,18 @@ while True:
     print("3. Analyse number interval")
     print("4. Exit")
 
+    option = input("Choose an option: (1-4)")
 
+    if option == "1":
+        calculate_time_spent()
+    elif option == "2":
+        analyze_text()
+    elif option == "3":
+        analyze_number_interval()
+    elif option == "4":
+        print("Exit")
+        break
+    else:
+        print("Invalid option. Choose 1, 2, 3 or 4.")
 
 

@@ -59,6 +59,30 @@ def register_session():
         "status": status
     })
 
+def show_all_sessions():
+    for session in study_sessions:
+        print(session)
+
+
+def show_completed_sessions():
+    for session in study_sessions:
+        if session["status"] == "completed":
+            print(session)
+
+def search_word_in_topic():
+    while True:
+        search_word = input("Search for a word: ")
+        result = False
+
+        for session in study_sessions:
+            if search_word.lower() in session["topic"].lower():
+                print(session)
+                result = True
+
+
+        if result == False:
+                print("No study session found.")
+
 
 # Menu
 
@@ -73,7 +97,19 @@ while True:
 
     option = input("Choose an option: ")
 
-    if option == 7:
+    if option == "1":
+        register_session()
+
+    elif option == "2":
+        show_all_sessions()
+
+    elif option == "3":
+        show_completed_sessions()
+
+    elif option == "4":
+        search_word_in_topic()
+
+    elif option == "7":
         print("Exit")
         break
 

@@ -39,14 +39,20 @@ def register_session():
         print("Topic can't be empty.")
         topic = input("Topic: ")
 
+    while True:
+        try:
+            duration_minutes = int(input("Duration in minutes: "))
 
-    duration_minutes = int(input("Duration in minutes: "))
+            if duration_minutes <= 0:
+                print("Please write a number.")
+            else:
+              break
 
-    while duration_minutes <= 0:
-        print("Duration must be a positive number: ")
-        duration_minutes = int(input("Duration in minutes: "))
+        except ValueError:
+            print("Please write a number.")
 
     status = input("Status: planned or completed: ")
+
 
     while status != "planned" and status != "completed":
         print("Status must be planned or completed.")
@@ -106,6 +112,9 @@ def show_completed_duration():
         print("Total duration for completed sessions:", total_duration)
         print("Average duration for completed sessions:", average_duration)
 
+    else:
+        print("Can't find any completed sessions.")
+
 
 # Menu
 
@@ -142,3 +151,5 @@ while True:
         print("Exit")
         break
 
+    else:
+        print("Not valid option. Please choose 1-7.")

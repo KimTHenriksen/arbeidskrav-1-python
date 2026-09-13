@@ -31,10 +31,39 @@ study_sessions = [
     }
 ]
 
+
+def register_session():
+    topic = input("Topic: ")
+
+    while topic.strip() == "":
+        print("Topic can't be empty.")
+        topic = input("Topic: ")
+
+
+    duration_minutes = int(input("Duration in minutes: "))
+
+    while duration_minutes <= 0:
+        print("Duration must be a positive number: ")
+        duration_minutes = int(input("Duration in minutes: "))
+
+    status = input("Status: planned or completed: ")
+
+    while status != "planned" and status != "completed":
+        print("Status must be planned or completed.")
+        status = input("Status: planned or completed: ")
+
+
+    study_sessions.append({
+        "topic": topic,
+        "duration_minutes": duration_minutes,
+        "status": status
+    })
+
+
 # Menu
 
 while True:
-    print("1. Register at study session.")
+    print("1. Register a study session.")
     print("2. Show all study sessions.")
     print("3. Show completed study sessions.")
     print("4. Search for a word in topic.")
@@ -47,3 +76,4 @@ while True:
     if option == 7:
         print("Exit")
         break
+

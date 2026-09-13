@@ -84,6 +84,29 @@ def search_word_in_topic():
                 print("No study session found.")
 
 
+def get_duration(session):
+    return session["duration_minutes"]
+
+def sort_session_by_duration():
+    study_sessions.sort(key=get_duration)
+    study_sessions.reverse()
+    print(study_sessions)
+
+def show_completed_duration():
+    total_duration = 0
+    completed_count = 0
+
+    for session in study_sessions:
+        if session["status"] == "completed":
+            total_duration += session["duration_minutes"]
+            completed_count += 1
+
+    if completed_count > 0:
+        average_duration = total_duration / completed_count
+        print("Total duration for completed sessions:", total_duration)
+        print("Average duration for completed sessions:", average_duration)
+
+
 # Menu
 
 while True:
@@ -108,6 +131,12 @@ while True:
 
     elif option == "4":
         search_word_in_topic()
+
+    elif option == "5":
+        sort_session_by_duration()
+
+    elif option == "6":
+        show_completed_duration()
 
     elif option == "7":
         print("Exit")

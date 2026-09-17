@@ -13,3 +13,8 @@ I used .append() to add new study sessions to the list.
 I also used for loops to go through the list and while loop for the menu and search.
 
 
+# Task 3 - Functions and documentation
+
+Ref. 
+Python Library - datetime 
+https://docs.python.org/3/library/datetime.html

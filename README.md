@@ -53,3 +53,31 @@ Result: "Not valid format. Write a whole number: "
 Function: "get_days_between"
 Input: "10.09.2026", "20.09.2026"
 Result: "10"
+
+
+## Task 4.4 - Find and correct errors
+
+### First change: 
+Change to "==" to check if the values are equal. "=" is used to assign a value.
+
+if request["is_resolved"] == "yes":
+
+### Second change: 
+Change "total = request["minutes"]" to "minutes = int(reques["minutes"])", to convert to an integer. Also change to "total += minutes", to add the minutes to total.
+
+### Third change
+Change from "total_minutes" to "total". "total_minutes" doesn't exist. The correct variable in the code is "total".
+
+return total
+
+### Fourth change
+Change sum_resolved_minutes() to sum_resolved_minutes(requests), beacause we need the "requests" argument.
+
+print(sum_resolved_minutes(requests))
+
+### Fifth change
+Use try/except ValueError when converting minutes to an integer, to check if it's not a valid value.
+
+
+
+

@@ -172,3 +172,41 @@ with open("support-rapport.txt", "w", encoding="UTF-8") as file:
 
     for row in unresolved_inquires:
         file.write(f"ID: {row[0]}, Category: {row[1]}, Minutes: {row[2]}\n")
+
+
+# Task 4.4 - Find and correct errors
+"""def sum_resolved_minutes(requests: list[dict[str, str | int]]) -> int:
+    total = 0
+    for request in request:
+        if request["is_resolved"] = "yes": 
+            total = request["minutes"]
+    return total_minutes
+
+print(sum_resolved_minutes())
+"""
+def sum_resolved_minutes(requests: list[dict[str, str | int]]) -> int:
+    total = 0
+
+    for request in requests:
+        if request["is_resolved"] == "yes":
+            try:
+                minutes = int(request["minutes"])
+                total += minutes
+            except ValueError:
+                print(f"\nNot valid minutes value: {request['minutes']}. Write a number.")
+
+    return total
+
+# Test
+requests = [
+    {"is_resolved": "yes", "minutes": 40},
+    {"is_resolved": "no", "minutes": 50},
+    {"is_resolved": "yes", "minutes": "ten"}
+    ]
+
+print(sum_resolved_minutes(requests))
+
+
+
+
+

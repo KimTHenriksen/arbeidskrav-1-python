@@ -95,7 +95,7 @@ while True:
 
 # Call function to get end time
 end_time = get_end_time(start_time, minutes)
-print(end_time)
+print(f"Endtime: {end_time}")
 
 # Get second date
 while True:
@@ -109,7 +109,7 @@ while True:
 
 # Call function to get days between the two days
 days_between = get_days_between(new_date, second_date)
-print(days_between)
+print(f"Days between: {days_between}")
 
 
 # Make a list and sort
@@ -118,3 +118,4 @@ date_list = [new_date, second_date]
 # Call function and sort dates
 sorted_dates = sort_dates(date_list)
 print(sorted_dates)
+

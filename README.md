@@ -1,4 +1,4 @@
-# Task 2 - Data structures and data processing
+## Task 2 - Data structures and data processing
 
 I used a list with several dictionaries to store the study sessions.
 Each study session contains "topic", "duration" and "status".
@@ -13,8 +13,43 @@ I used .append() to add new study sessions to the list.
 I also used for loops to go through the list and while loop for the menu and search.
 
 
-# Task 3 - Functions and documentation
+## Task 3 - Functions and documentation
 
 Ref. 
 Python Library - datetime 
 https://docs.python.org/3/library/datetime.html
+
+###  Test 1 - Valid date
+Function: "get_date()"
+Input: "10.09.2026"
+Result: "2026-09-10"
+
+### Test 2 - Invalid date
+Function: "get_date()"
+Input: "10/09/2026"
+Result: "Not valid format. Try again with format dd.mm.åååå"
+
+### Test 3 - Valid start time and duration
+Function: "get_end_time()"
+Input: "08:00", "45"
+Result: "08:45"
+
+### Test 4 - Invalid start time
+Function: "get_end_time()"
+Input: "08.00"
+Result: "Not valid format. Try again with format HH:MM"
+
+### Test 5 - Invalid duration 
+Function: "get_end_time()"
+Input: "08:00", "-20"
+Result: "Not valid format. Write duration in a positive number:"
+
+### Test 6 - Invalid duration 
+Function: "get_end_time()"
+Input: "08:00", "ten"
+Result: "Not valid format. Write a whole number: "
+
+### Test 7 - Valid days between
+Function: "get_days_between"
+Input: "10.09.2026", "20.09.2026"
+Result: "10"

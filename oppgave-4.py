@@ -148,3 +148,27 @@ print("Unresolved inquires: ")
 
 for row in unresolved_inquires:
     print(f"ID: {row[0]}, Category: {row[1]}, Minutes: {row[2]}")
+
+
+# Task 4.3 Write report
+with open("support-rapport.txt", "w", encoding="UTF-8") as file:
+    file.write("Support report\n")
+    file.write(f"Valid inquiries: {valid_inquires}\n\n")
+    file.write("Categories\n")
+    file.write(f"Innlogging: {innlogging_count}\n")
+    file.write(f"Programvare: {programvare_count}\n")
+    file.write(f"Nettverk: {nettverk_count}\n")
+    file.write(f"Utstyr: {utstyr_count}\n\n")
+    file.write("Time\n")
+    file.write(f"Total time in minutes: {total_minutes}\n")
+    file.write(f"Average in minutes: {average_minutes:.1f}\n\n")
+    file.write("Status\n")
+    file.write(f"Resolved Inquires: {resolved_count}\n")
+    file.write(f"Unresolved Inquires: {unresolved_count}\n\n")
+    file.write("Category with most inquiries\n")
+    file.write(f"Category: {category_with_most_inquires}\n")
+    file.write(f"Number of inquiries: {category_count}\n\n")
+    file.write("Unresolved inquiries\n")
+
+    for row in unresolved_inquires:
+        file.write(f"ID: {row[0]}, Category: {row[1]}, Minutes: {row[2]}\n")

@@ -1,0 +1,28 @@
+Support report
+Valid inquiries: 15
+
+Categories
+Innlogging: 4
+Programvare: 4
+Nettverk: 2
+Utstyr: 5
+
+Time
+Total time in minutes: 466
+Average in minutes: 31.1
+
+Status
+Resolved Inquires: 9
+Unresolved Inquires: 6
+
+Category with most inquiries
+Category: utstyr
+Number of inquiries: 5
+
+Unresolved inquiries
+ID: 13, Category: utstyr, Minutes: 63
+ID: 4, Category: utstyr, Minutes: 55
+ID: 10, Category: programvare, Minutes: 48
+ID: 2, Category: programvare, Minutes: 42
+ID: 17, Category: utstyr, Minutes: 39
+ID: 7, Category: nettverk, Minutes: 35

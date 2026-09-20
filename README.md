@@ -78,6 +78,9 @@ print(sum_resolved_minutes(requests))
 ### Fifth change
 Use try/except ValueError when converting minutes to an integer, to check if it's not a valid value.
 
+### File error handling
+Added try/except FileNotFoundError when opening CSV file. If file not found, an error message will appear.
+
 
 
 

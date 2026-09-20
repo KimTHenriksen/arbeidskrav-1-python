@@ -31,80 +31,83 @@ unresolved_inquires = []
 
 
 # Open file and read it
-with open(file_path, "r", encoding="UTF-8") as file:
-    reader = csv.reader(file)
+try:
+    with open(file_path, "r", encoding="UTF-8") as file:
+        reader = csv.reader(file)
 
-    # Don't show first row
-    next(reader)
+        # Don't show first row
+        next(reader)
 
-    # Go through one row at a time
-    row_number = 1
+        # Go through one row at a time
+        row_number = 1
 
-    for row in reader:
-        row_number += 1
+        for row in reader:
+            row_number += 1
 
-        # Check id
-        if "" in row:
-            print(f"Row {row_number} is missing an value.")
-            continue
-
-        try:
-            id = int(row[0])
-
-            if id <= 0:
-                print(f"Row {row_number} has not an id with a positive number.")
+            # Check id
+            if "" in row:
+                print(f"Row {row_number} is missing an value.")
                 continue
 
-        except ValueError:
-            print(f"Row {row_number} has not a valid id.")
-            continue
+            try:
+                id = int(row[0])
 
-        # Check minutes, valid numbers over 0.
-        try:
-            minutes = int(row[2])
+                if id <= 0:
+                    print(f"Row {row_number} has not an id with a positive number.")
+                    continue
 
-            if minutes < 0:
-                print(f"Row {row_number} has not a valid value because of minutes below 0.")
+            except ValueError:
+                print(f"Row {row_number} has not a valid id.")
                 continue
 
-        except ValueError:
-            print(f"Row {row_number} has not a valid value for minutes.")
-            continue
+            # Check minutes, valid numbers over 0.
+            try:
+                minutes = int(row[2])
+
+                if minutes < 0:
+                    print(f"Row {row_number} has not a valid value because of minutes below 0.")
+                    continue
+
+            except ValueError:
+                print(f"Row {row_number} has not a valid value for minutes.")
+                continue
 
 
-        # Check status
-        is_resolved = row[3]
+            # Check status
+            is_resolved = row[3]
 
-        if is_resolved != "yes" and is_resolved != "no":
-            print(f"Row {row_number} has an invalid resolved value.")
-            continue
+            if is_resolved != "yes" and is_resolved != "no":
+                print(f"Row {row_number} has an invalid resolved value.")
+                continue
 
-        # Count resolved/unresolved inquires
-        if is_resolved == "yes":
-            resolved_count += 1
-        elif is_resolved == "no":
-            unresolved_count += 1
+            # Count resolved/unresolved inquires
+            if is_resolved == "yes":
+                resolved_count += 1
+            elif is_resolved == "no":
+                unresolved_count += 1
 
-            # 4.2 Add the unresolved row in list
-            unresolved_inquires.append(row)
+                # 4.2 Add the unresolved row in list
+                unresolved_inquires.append(row)
 
-        # 4.2 Get category and count
-        category = row[1]
+            # 4.2 Get category and count
+            category = row[1]
 
-        if category == "innlogging":
-            innlogging_count += 1
-        elif category == "programvare":
-            programvare_count += 1
-        elif category == "nettverk":
-            nettverk_count += 1
-        elif category == "utstyr":
-            utstyr_count += 1
+            if category == "innlogging":
+                innlogging_count += 1
+            elif category == "programvare":
+                programvare_count += 1
+            elif category == "nettverk":
+                nettverk_count += 1
+            elif category == "utstyr":
+                utstyr_count += 1
 
-        # 4.2 Total minutes count
-        total_minutes += minutes
+            # 4.2 Total minutes count
+            total_minutes += minutes
 
-        # 4.2 Count inquires
-        valid_inquires += 1
+            # 4.2 Count inquires
+            valid_inquires += 1
+except FileNotFoundError:
+        print("CSV file not found")
 
 
 print(f"Valid inquires: {valid_inquires}")

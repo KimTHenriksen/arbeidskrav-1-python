@@ -10,6 +10,10 @@ Menu
 6.Vise antall aktiviteter, samlet estimert tid og antall fullførte.
 7.Lagre aktiviteter til fil og lese dem inn igjen.
 8.Avslutte programmet.
+
+Create Acticity class wiht attributes + one method
+Use three functions + class methods
+Store activites in a list
 """
 
 # Create Activity class with attributes
@@ -31,11 +35,25 @@ activity2 = Activity("Thai boxing", "Exercise", "2026-09-21", 60, "planned")
 activity3 = Activity("Brazilian jiu jitsu", "Exercise", "2026-09-23", 60, "planned")
 activity4 = Activity("Brazilian jiu jitsu", "Exercise", "2026-09-25", 60, "planned")
 
-
-# Call the method, show activity info
-activity.show_info()
-
 # List for the activities
 activities = [activity, activity2, activity3, activity4]
+
+# Function, add a new activity
+def add_activity():
+    title = input("New activity: ")
+    category = input("Category: ")
+    date = input("Date: ")
+    estimated_minutes = int(input("Estimated minutes: "))
+    status = input("Status: (planned/completed):")
+
+    new_activity = Activity(title, category, date, estimated_minutes, status)
+    activities.append(new_activity) # Add the new activity to the list
+
+add_activity()
+
+# Use the show_info method in a for loop to show all activities in the list
+for activity in activities:
+    activity.show_info()
+
 
 

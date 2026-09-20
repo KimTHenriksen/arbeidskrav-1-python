@@ -35,3 +35,7 @@ activity4 = Activity("Brazilian jiu jitsu", "Exercise", "2026-09-25", 60, "plann
 # Call the method, show activity info
 activity.show_info()
 
+# List for the activities
+activities = [activity, activity2, activity3, activity4]
+
+

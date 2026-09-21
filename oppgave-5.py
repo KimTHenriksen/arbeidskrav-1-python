@@ -57,8 +57,6 @@ for activity in activities:
     activity.show_info()
 
 
-
-# 2. SEARCH FOR A TITLE OR CATEGORY
 # Function, search title or category
 def search_activities():
     search = input("Search for a title or a category: ")
@@ -69,3 +67,17 @@ def search_activities():
 
 
 search_activities()
+
+
+# 3. FILTER BY STATUS
+# Function, filter by status
+
+def filter_activities():
+    filter_activity = input("Search for status: (planned/completed: ")
+
+    for activity in activities:
+        if activity.status == filter_activity:
+            activity.show_info()
+
+filter_activities()
+

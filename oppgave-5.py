@@ -119,5 +119,18 @@ def sort_activities():
 sort_activities()
 
 
+# 5. MARK ACTIVITY AS COMPLETED
+# Function, mark activity as completed
 
+def mark_activity_completed():
+    title = input("Write the title of the activity: ")
+
+    for activity in activities:
+        if activity.title == title:
+            activity.status = "completed"
+            print("Activity is now completed")
+            return
+        print("Can not find activity.")
+
+mark_activity_completed()
 

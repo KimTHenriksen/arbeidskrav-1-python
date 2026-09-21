@@ -16,6 +16,7 @@ Use three functions + class methods
 Store activites in a list
 """
 
+# 1. REGISTRY AN ACTIVITY
 # Create Activity class with attributes
 class Activity:
     def __init__(self, title, category, date, estimated_minutes, status):
@@ -57,3 +58,14 @@ for activity in activities:
 
 
 
+# 2. SEARCH FOR A TITLE OR CATEGORY
+# Function, search title or category
+def search_activities():
+    search = input("Search for a title or a category: ")
+
+    for activity in activities:
+        if search in activity.title or search in activity.category:
+            activity.show_info()
+
+
+search_activities()

@@ -15,6 +15,8 @@ Create Acticity class wiht attributes + one method
 Use three functions + class methods
 Store activites in a list
 """
+from unicodedata import category
+
 
 # 1. REGISTRY AN ACTIVITY
 # Create Activity class with attributes
@@ -76,8 +78,46 @@ def filter_activities():
     filter_activity = input("Search for status: (planned/completed: ")
 
     for activity in activities:
-        if activity.status == filter_activity:
+        if activity.status  == filter_activity:
             activity.show_info()
 
 filter_activities()
+
+# 4. SORT AFTER DATE OR DURATION
+# Function, filter for sort on date and duration
+
+def get_duration(activity):
+    return activity.estimated_minutes
+
+def get_date(activity):
+    return activity.date
+
+
+def sort_duration_activities():
+    activities.sort(key=get_duration)
+
+    for activity in activities:
+        activity.show_info()
+
+
+def sort_date_activities():
+    activities.sort(key=get_date)
+
+    for activity in activities:
+        activity.show_info()
+
+# Sort on date or duration
+def sort_activities():
+    sort_by = input("Sort by date or duration: ")
+
+    if sort_by == "date":
+        sort_date_activities()
+    if sort_by == "duration":
+        sort_duration_activities()
+
+
+sort_activities()
+
+
+
 

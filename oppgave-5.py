@@ -134,3 +134,29 @@ def mark_activity_completed():
 
 mark_activity_completed()
 
+# 6. SHOW ACTIVITIES, TOTAL EST. TIME AND COMPLETED ACTIVITIES
+# Function, show statistics
+def show_statistics():
+    print(f"Number of activities: {len(activities)}")
+
+    # Count minutes
+    total_minutes = 0
+
+    for activity in activities:
+        total_minutes += activity.estimated_minutes # Add the minutes to the total
+
+    print(f"Total estimated time: {total_minutes} minutes")
+
+    # Count completed activites
+    completed_activities = 0
+
+    for activity in activities:
+        if activity.status == "completed":
+            completed_activities += 1
+
+    print(f"Completed activities: {completed_activities}")
+
+show_statistics()
+
+
+

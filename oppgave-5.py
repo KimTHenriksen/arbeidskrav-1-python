@@ -1,22 +1,9 @@
 # Task 5 - Mini-project: Activity planner
 
-"""
-Menu
-1.Registrere og vise aktiviteter.
-2.Søke etter tittel eller kategori.
-3.Filtrere etter status.
-4.Sortere etter dato eller varighet.
-5.Markere en aktivitet som fullført.
-6.Vise antall aktiviteter, samlet estimert tid og antall fullførte.
-7.Lagre aktiviteter til fil og lese dem inn igjen.
-8.Avslutte programmet.
+from pathlib import Path
 
-Create Acticity class wiht attributes + one method
-Use three functions + class methods
-Store activites in a list
-"""
-from unicodedata import category
-
+data_folder = Path("data")
+path = data_folder / "activities.txt"
 
 # 1. REGISTRY AN ACTIVITY
 # Create Activity class with attributes
@@ -75,7 +62,7 @@ search_activities()
 # Function, filter by status
 
 def filter_activities():
-    filter_activity = input("Search for status: (planned/completed: ")
+    filter_activity = input("Search for status: (planned/completed): ")
 
     for activity in activities:
         if activity.status  == filter_activity:
@@ -130,7 +117,8 @@ def mark_activity_completed():
             activity.status = "completed"
             print("Activity is now completed")
             return
-        print("Can not find activity.")
+
+    print("Can not find activity.")
 
 mark_activity_completed()
 
@@ -158,5 +146,21 @@ def show_statistics():
 
 show_statistics()
 
+
+# 7. SAVE ACTIVITIES TO FILE AND READ THEM AGAIN
+# Function, save activities
+def save_activities_to_file():
+    with path.open("w", encoding="UTF-8") as file:
+        for activity in activities:
+            file.write(f"{activity.title}|{activity.category}|{activity.date}|{activity.estimated_minutes}|{activity.status}\n")
+
+# Function, read activities
+def read_activities():
+    with path.open("r", encoding="UTF-8") as file:
+        for line in file:
+            print(line)
+
+save_activities_to_file()
+read_activities()
 
 

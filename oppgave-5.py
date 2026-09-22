@@ -39,7 +39,7 @@ def add_activity():
     new_activity = Activity(title, category, date, estimated_minutes, status)
     activities.append(new_activity) # Add the new activity to the list
 
-add_activity()
+#add_activity()
 
 # Use the show_info method in a for loop to show all activities in the list
 for activity in activities:
@@ -55,7 +55,7 @@ def search_activities():
             activity.show_info()
 
 
-search_activities()
+#search_activities()
 
 
 # 3. FILTER BY STATUS
@@ -68,7 +68,7 @@ def filter_activities():
         if activity.status  == filter_activity:
             activity.show_info()
 
-filter_activities()
+#filter_activities()
 
 # 4. SORT AFTER DATE OR DURATION
 # Function, filter for sort on date and duration
@@ -103,7 +103,7 @@ def sort_activities():
         sort_duration_activities()
 
 
-sort_activities()
+#sort_activities()
 
 
 # 5. MARK ACTIVITY AS COMPLETED
@@ -120,7 +120,7 @@ def mark_activity_completed():
 
     print("Can not find activity.")
 
-mark_activity_completed()
+#mark_activity_completed()
 
 # 6. SHOW ACTIVITIES, TOTAL EST. TIME AND COMPLETED ACTIVITIES
 # Function, show statistics
@@ -144,7 +144,7 @@ def show_statistics():
 
     print(f"Completed activities: {completed_activities}")
 
-show_statistics()
+#show_statistics()
 
 
 # 7. SAVE ACTIVITIES TO FILE AND READ THEM AGAIN
@@ -156,11 +156,65 @@ def save_activities_to_file():
 
 # Function, read activities
 def read_activities():
-    with path.open("r", encoding="UTF-8") as file:
-        for line in file:
-            print(line)
+    activities.clear()
 
-save_activities_to_file()
-read_activities()
+    try:
+        with path.open("r", encoding="UTF-8") as file:
+            for line in file:
 
+                # Split the activity line into parts
+                activity_parts = line.strip().split("|")
+
+                title = activity_parts[0]
+                category = activity_parts[1]
+                date = activity_parts[2]
+                estimated_minutes = int(activity_parts[3])
+                status = activity_parts[4]
+
+                # Create an Activity object
+                activity = Activity(title, category, date, estimated_minutes, status)
+                activities.append(activity)
+                activity.show_info()
+
+    except FileNotFoundError:
+        print("Can't find activites file")
+
+
+#save_activities_to_file()
+#read_activities()
+
+
+# MENU
+while True:
+    print("\n1. Register and show activities")
+    print("2. Search by title or category")
+    print("3. Filter by status")
+    print("4. Sort by date or duration")
+    print("5. Mark activity as completed")
+    print("6. Show activities, total est. time and completed activities")
+    print("7. Save activities to file and read them from file")
+    print("8. Exit")
+
+    menu_choice = input("Choose an option")
+
+    if menu_choice == "1":
+        add_activity()
+    elif menu_choice == "2":
+        search_activities()
+    elif menu_choice == "3":
+        filter_activities()
+    elif menu_choice == "4":
+        sort_activities()
+    elif menu_choice == "5":
+        mark_activity_completed()
+    elif menu_choice == "6":
+        show_statistics()
+    elif menu_choice == "7":
+        save_activities_to_file()
+        read_activities()
+    elif menu_choice == "8":
+        break
+
+    else:
+        print("Not valid choice. Please try again.")
 

@@ -250,6 +250,10 @@ while True:
 
     if menu_choice == "1":
         add_activity()
+
+        for activity in activities:
+            activity.show_info()
+
     elif menu_choice == "2":
         search_activities()
     elif menu_choice == "3":

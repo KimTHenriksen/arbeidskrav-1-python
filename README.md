@@ -82,5 +82,75 @@ Use try/except ValueError when converting minutes to an integer, to check if it'
 Added try/except FileNotFoundError when opening CSV file. If file not found, an error message will appear.
 
 
+## Task 5 - Mini-project: Activity planner
 
+### Function
+In task 5 I have made a simple activity planner.
 
+I have worked from the structure in the menu:
+
+1. Register and show activities
+2. Search by title or category
+3. Filter by status
+4. Sort by date or duration
+5. Mark activity as completed
+6. Show statistics
+7. Save and read activities from file
+8. Exit
+
+I started with making the Activity-class, with the attributes: title, category, date, estimated_minutes and status (planned or completed).
+I also made a method to the class, show_info().
+
+I used a list to store the activities.
+
+After this I focused to make a function to each choice in the menu. 
+Because of the time pressure, I choose to focus on the main functionality and keeping forward, without using too much time thinking about the validations.
+The functions I made was:
+add_activity()
+search_activities()
+filter_activities()
+sort_activities() - uses get_duration() and get_date()
+mark_activity_completed()
+show_statistics()
+save_activities_to_file()
+read_activities()
+
+The activities can be saved to the text file "activities.txt", and it can be reloaded. I also added error handling with "FileNotFoundError" if the file is not there.
+
+When I felt I had the basic structure in the program, I began to look at the validations I could add. I began from the top in the menu, and continued step by step.
+I added validations for the menu choice, empty title and category, date, estimated minutes and status.
+For the date, I checked if it was a valid date, and I had to do som changes in my list because changing the format.
+For estimated minutes, I checked if it was a positive number.
+I used while loops to validate the input and let the user try again if the input was wrong. 
+For checking the date and estimated minutes, I used try/except so the program does not stop if the input is wrong.
+
+### How to use
+When the program starts, the menu is shown.
+You can choose an option from 1-8 and follow the instructions.
+The activities are saved in "data/activities.txt".
+
+### File structure
+- oppgave-5.py
+- data/activities.txt
+- README.md
+
+### Choices 
+I used an Activity-class because all the activities has the same attributes.
+I used a list to store the activities. I used search, filter and sort in the list.
+I used different functions for the different options in the menu.
+
+### Test cases
+1. I added a new activity and checked that it was shown.
+2. Tested an empty title and got an error message.
+3. Tested an invalid date and got an error message.
+4. Tested negative estimated minutes and got an error message.
+5. Tested an invalid menu choice and got an error message.
+6. Marked an activity as completed and checked that the status changed.
+7. Saved activities to the file and read them again.
+
+### Known errors
+The program does not check if two activities have the same title. I discovered this when I marked an activity as completed.
+
+### Improvements 
+I could make the search work with both capital and small letters.
+I could add more error handling if there is something wrong in the file.

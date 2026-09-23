@@ -126,7 +126,11 @@ def get_duration(activity):
     return activity.estimated_minutes
 
 def get_date(activity):
-    return activity.date
+    parts = activity.date.split(".")
+    day = int(parts[0])
+    month = int(parts[1])
+    year = int(parts[2])
+    return datetime(year, month, day)
 
 
 def sort_duration_activities():

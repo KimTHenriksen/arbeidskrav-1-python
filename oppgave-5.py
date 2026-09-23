@@ -21,10 +21,10 @@ class Activity:
         print(f"{self.title} - {self.category} - {self.date} - {self.estimated_minutes} - {self.status}")
 
 # Create objects to the Activity class
-activity = Activity("Swimming school", "Exercise", "2026-09-20", 30, "completed")
-activity2 = Activity("Thai boxing", "Exercise", "2026-09-21", 60, "planned")
-activity3 = Activity("Brazilian jiu jitsu", "Exercise", "2026-09-23", 60, "planned")
-activity4 = Activity("Brazilian jiu jitsu", "Exercise", "2026-09-25", 60, "planned")
+activity = Activity("Swimming school", "Exercise", "20.09.2026", 30, "completed")
+activity2 = Activity("Thai boxing", "Exercise", "28.10.2026", 60, "planned")
+activity3 = Activity("Football", "Exercise", "15.09.2026", 60, "completed")
+activity4 = Activity("Brazilian jiu jitsu", "Exercise", "26.09.2026", 60, "planned")
 
 # List for the activities
 activities = [activity, activity2, activity3, activity4]
@@ -93,10 +93,15 @@ for activity in activities:
 # Function, search title or category
 def search_activities():
     search = input("Search for a title or a category: ")
+    result = False
 
     for activity in activities:
         if search in activity.title or search in activity.category:
             activity.show_info()
+            result = True
+
+    if result == False:
+        print("Can not find an activity.")
 
 
 #search_activities()
@@ -143,8 +148,10 @@ def sort_activities():
 
     if sort_by == "date":
         sort_date_activities()
-    if sort_by == "duration":
+    elif sort_by == "duration":
         sort_duration_activities()
+    else:
+        print("Write date or duration.")
 
 
 #sort_activities()
@@ -239,7 +246,7 @@ while True:
     print("7. Save activities to file and read them from file")
     print("8. Exit")
 
-    menu_choice = input("Choose an option")
+    menu_choice = input("Choose an option: ")
 
     if menu_choice == "1":
         add_activity()

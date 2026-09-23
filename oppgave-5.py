@@ -1,6 +1,7 @@
 # Task 5 - Mini-project: Activity planner
-
+from calendar import month
 from pathlib import Path
+from datetime import datetime
 
 data_folder = Path("data")
 path = data_folder / "activities.txt"
@@ -31,13 +32,56 @@ activities = [activity, activity2, activity3, activity4]
 # Function, add a new activity
 def add_activity():
     title = input("New activity: ")
+
+    while title.strip() == "":
+        print("Can't be empty. Write a titel.")
+        title = input("New activity: ")
+
+
     category = input("Category: ")
-    date = input("Date: ")
-    estimated_minutes = int(input("Estimated minutes: "))
+
+    while category.strip() == "":
+        print("Can't be empty. Write a category.")
+        category = input("Category: ")
+
+
+    date = input("Date (DD.MM.YYYY): ")
+
+    while True:
+       try:
+           parts = date.split(".")
+           day = int(parts[0])
+           month = int(parts[1])
+           year = int(parts[2])
+
+           datetime(year, month, day)
+           break
+
+       except (ValueError, IndexError):
+           print("Not valid date. Write in format DD.MM.YYYY.")
+           date = input("Date (DD.MM.YYYY): ")
+
+    while True:
+        try:
+            estimated_minutes = int(input("Estimated minutes: "))
+
+            if estimated_minutes <= 0:
+                print("Not valid. Write a positive number.")
+            else:
+                break
+
+        except ValueError:
+            print("Not valid. Write a positive number.")
+
     status = input("Status: (planned/completed):")
+
+    while status != "planned" and status != "completed":
+        print("Status must be planned or completed.")
+        status = input("Status: (planned/completed):")
 
     new_activity = Activity(title, category, date, estimated_minutes, status)
     activities.append(new_activity) # Add the new activity to the list
+    new_activity.show_info()
 
 #add_activity()
 
@@ -106,7 +150,7 @@ def sort_activities():
 #sort_activities()
 
 
-# 5. MARK ACTIVITY AS COMPLETED
+#5. MARK ACTIVITY AS COMPLETED
 # Function, mark activity as completed
 
 def mark_activity_completed():

@@ -1,4 +1,3 @@
-
 # date has the format dd.mm.åååå
 from datetime import date, datetime, timedelta
 

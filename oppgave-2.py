@@ -1,4 +1,3 @@
-
 # Study sessions stored in five dictonaries in the list below.
 study_sessions = [
     {

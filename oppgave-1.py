@@ -1,9 +1,9 @@
-
 # Task 1.1 - Calculate time spent
 
 def calculate_time_spent():
     study_sessions = input("Number of study sessions: ")
 
+    # Check if positive whole number
     while not study_sessions.isdigit() or int(study_sessions) <= 0:
         print("Please write a positive number.")
         study_sessions = (input("Number of study sessions: "))
@@ -37,6 +37,7 @@ def analyze_text():
         print("The text can't be empty.")
         text = input("Write a text: ")
 
+    # Count characters with and without spaces
     number_of_characters = len(text)
     text_without_spaces = text.replace(" ", "")
     number_without_spaces = len(text_without_spaces)
@@ -59,6 +60,7 @@ def analyze_number_interval():
     start = input("Write a start number: ")
     end = input("Write an end number: ")
 
+    # Check that the numbers are whole numbers and that the start number is bigger than the end number
     while True:
         try:
             start = int(start)
@@ -79,6 +81,7 @@ def analyze_number_interval():
 
     sum_numbers = 0
 
+    # Go through all the numbers in the interval
     for number in range(start, end + 1):
         if number % 2 == 0:
             print(f"Even number: {number}")

@@ -1,5 +1,4 @@
 # Task 5 - Mini-project: Activity planner
-from calendar import month
 from pathlib import Path
 from datetime import datetime
 
@@ -81,13 +80,10 @@ def add_activity():
 
     new_activity = Activity(title, category, date, estimated_minutes, status)
     activities.append(new_activity) # Add the new activity to the list
+    print(f"\nNew activity:")
     new_activity.show_info()
 
 #add_activity()
-
-# Use the show_info method in a for loop to show all activities in the list
-for activity in activities:
-    activity.show_info()
 
 
 # Function, search title or category
@@ -136,12 +132,16 @@ def get_date(activity):
 def sort_duration_activities():
     activities.sort(key=get_duration)
 
+    print("\nActivities sorted by duration:")
+
     for activity in activities:
         activity.show_info()
 
 
 def sort_date_activities():
     activities.sort(key=get_date)
+
+    print("\nActivities sorted by date:")
 
     for activity in activities:
         activity.show_info()
@@ -171,6 +171,7 @@ def mark_activity_completed():
         if activity.title == title:
             activity.status = "completed"
             print("Activity is now completed")
+            activity.show_info()
             return
 
     print("Can not find activity.")
@@ -180,7 +181,7 @@ def mark_activity_completed():
 # 6. SHOW ACTIVITIES, TOTAL EST. TIME AND COMPLETED ACTIVITIES
 # Function, show statistics
 def show_statistics():
-    print(f"Number of activities: {len(activities)}")
+    print(f"\nNumber of activities: {len(activities)}")
 
     # Count minutes
     total_minutes = 0

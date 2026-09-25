@@ -1,3 +1,6 @@
+# Arbeidskrav 1 - Kim T Henriksen
+
+
 ## Task 2 - Data structures and data processing
 
 I used a list with several dictionaries to store the study sessions.
@@ -154,3 +157,51 @@ The program does not check if two activities have the same title. I discovered t
 ### Improvements 
 I could make the search work with both capital and small letters.
 I could add more error handling if there is something wrong in the file.
+
+
+## References
+- Python documentation: 
+Python Tutorial, https://docs.python.org/3/tutorial/index.html
+Control Flow, https://docs.python.org/3/tutorial/controlflow.html
+Built-in Types, https://docs.python.org/3/builtins/stdtypes.html
+datetime, https://docs.python.org/3/library/datetime.html
+Errors and Exceptions, https://docs.python.org/3/tutorial/errors.html
+pathlib, https://docs.python.org/3/library/pathlib.html
+
+- W3Schools,
+Python Lists, https://www.w3schools.com/python/python_lists_sort.asp
+Python String isdigit() Method, https://www.w3schools.com/Python/ref_string_isdigit.asp
+
+### Books
+- Matthes, Eric. "Python Crash Course". No Starch Press. 2023.
+
+### Teaching and exercises
+- Lectures with Tomas Sandnes, Teams
+- Exercise sessions with Ørjan Sønvisen, Teams
+
+
+## AI Documentation
+Example 1. 
+Task 2 - Search function
+
+Prompt: "Why don't I return to the menu when using 'search_word_in_topic()'?" 
+
+Response: AI explained that the function had a "while True" loop with no way to exit. 
+
+Comment: I understood that I did not need "while True" because I already had "result = False" to check if a session was found. 
+I built further on the code I already had.
+
+Example 2.
+Task 5 - Sort by date
+
+Prompt: "Why isn't the sort by date working? " 
+
+Response: AI explained that the date I had stored in activity.date was text, because I had written the date: "20.09.2026". 
+
+Comment: I remembered that I had used datetime in Task 3. I used the same approach here and split the date into day, month and year before using datetime. 
+
+I have used AS as support for learning during the work. I have mainly used it when I was stuck or when I did not understand something,
+to get an explanation in simpler words. I have tested and worked with the code myself, and used what I learned from the explanations.
+The examples above show the AI prompts and responses that directly affected my solution.
+
+

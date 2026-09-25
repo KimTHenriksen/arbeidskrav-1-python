@@ -78,7 +78,7 @@ def show_completed_sessions():
         if session["status"] == "completed":
             print(session)
 
-# Function, I use a while loop to search for a word in topic
+# Function to search for a word in topic
 # result starts False before the for loop
 # I use for loop to search through the topics
 # I use lower() to be able to search with both capital and small letters
@@ -86,18 +86,22 @@ def show_completed_sessions():
 # If result still is False, another print with no session found
 
 def search_word_in_topic():
-    while True:
+    search_word = input("Search for a word: ")
+
+    while search_word.strip() == "":
+        print("Can not be empty,")
         search_word = input("Search for a word: ")
-        result = False
 
-        for session in study_sessions:
-            if search_word.lower() in session["topic"].lower():
-                print(session)
-                result = True
+    result = False
+
+    for session in study_sessions:
+        if search_word.lower() in session["topic"].lower():
+            print(session)
+            result = True
 
 
-        if result == False:
-                print("No study session found.")
+    if result == False:
+            print("No study session found.")
 
 
 # Function to return the duration of each study session

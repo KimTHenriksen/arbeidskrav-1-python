@@ -1,4 +1,4 @@
 Swimming school|Exercise|20.09.2026|30|completed
-Thai boxing|Exercise|28.10.2026|60|planned
 Football|Exercise|15.09.2026|60|completed
 Brazilian jiu jitsu|Exercise|26.09.2026|60|planned
+Thai boxing|Exercise|28.10.2026|60|planned
